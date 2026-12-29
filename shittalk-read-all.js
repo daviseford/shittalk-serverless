@@ -1,8 +1,9 @@
 'use strict';
 
 const _ = require('lodash');
-const AWS = require('aws-sdk');
-const dynamoDb = new AWS.DynamoDB.DocumentClient();
+const { DynamoDB } = require('@aws-sdk/client-dynamodb');
+const { DynamoDBDocument } = require('@aws-sdk/lib-dynamodb');
+const dynamoDb = DynamoDBDocument.from(new DynamoDB());
 
 /**
  * Consolidates the front end requests

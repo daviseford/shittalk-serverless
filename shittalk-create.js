@@ -1,7 +1,8 @@
 'use strict';
 const { strip, replace } = require('clean-text-utils');
-const AWS = require('aws-sdk');
-const dynamoDb = new AWS.DynamoDB.DocumentClient();
+const { DynamoDB } = require('@aws-sdk/client-dynamodb');
+const { DynamoDBDocument } = require('@aws-sdk/lib-dynamodb');
+const dynamoDb = DynamoDBDocument.from(new DynamoDB());
 const striptags = require('striptags');
 const uuid = require('uuid');
 
