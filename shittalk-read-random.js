@@ -1,7 +1,8 @@
 'use strict';
 
-const AWS = require('aws-sdk');
-const dynamoDb = new AWS.DynamoDB.DocumentClient();
+const { DynamoDB } = require('@aws-sdk/client-dynamodb');
+const { DynamoDBDocument } = require('@aws-sdk/lib-dynamodb');
+const dynamoDb = DynamoDBDocument.from(new DynamoDB());
 const _ = require('lodash')
 
 module.exports = (event, callback) => {

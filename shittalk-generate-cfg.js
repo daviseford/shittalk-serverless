@@ -1,8 +1,10 @@
 'use strict';
 
-const AWS = require('aws-sdk');
-const dynamoDb = new AWS.DynamoDB.DocumentClient();
-const s3 = new AWS.S3();
+const { DynamoDB } = require('@aws-sdk/client-dynamodb');
+const { DynamoDBDocument } = require('@aws-sdk/lib-dynamodb');
+const { S3 } = require('@aws-sdk/client-s3');
+const dynamoDb = DynamoDBDocument.from(new DynamoDB());
+const s3 = new S3();
 const { DateTime } = require('luxon');
 
 const build_say = (items) => {
